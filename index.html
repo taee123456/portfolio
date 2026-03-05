@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | แฟ้มสะสมผลงาน</title>
+    
+    <!-- นำเข้าฟอนต์ Kanit จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- นำเข้า Tailwind CSS สำหรับการตกแต่ง -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ตั้งค่า Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5', // สี Indigo-600
+                        secondary: '#1E293B', // สี Slate-800
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* แต่ง Scrollbar เพิ่มเติมเล็กน้อย */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="text-xl font-bold text-primary">MyPortfolio</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary transition-colors">หน้าแรก</a>
+                    <a href="#about" class="text-gray-600 hover:text-primary transition-colors">เกี่ยวกับฉัน</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-primary transition-colors">ผลงาน</a>
+                    <a href="#certificates" class="text-gray-600 hover:text-primary transition-colors">เกียรติบัตร</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">ติดต่อ</a>
+                </div>
+                <!-- Mobile menu button (ปรับให้ง่ายโดยไม่ต้องเขียน JS เพื่อซ่อน/แสดงในตัวอย่างนี้) -->
+                <div class="md:hidden flex items-center">
+                    <a href="#contact" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 transition">ติดต่อฉัน</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section & แนะนำตัว -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
+            <!-- ข้อความแนะนำตัว -->
+            <div class="flex-1 text-center md:text-left">
+                <span class="text-primary font-medium tracking-wider uppercase text-sm">ยินดีต้อนรับสู่แฟ้มสะสมผลงาน</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mt-3 mb-4 text-secondary leading-tight">
+                    สวัสดีครับผมชื่อ <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-500">
+                        ศฤงคาร มณีโชติ
+                    </span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    ผมเป็นลิงเขาตังกวน ที่มีความมุ่งมั่นในการเรียนรู้และพัฒนาตนเองอยู่เสมอ ชอบสร้างสรรค์ผลงานใหม่ๆ และพร้อมรับมือกับความท้าทายในการปีนป่ายต้นไม้
+                </p>
+                
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#portfolio" class="bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-indigo-700 hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        ดูผลงานของฉัน
+                    </a>
+                    <a href="#contact" class="bg-white text-primary border border-primary px-8 py-3 rounded-full font-medium hover:bg-indigo-50 transition-all">
+                        ติดต่อฉัน
+                    </a>
+                </div>
+            </div>
+
+            <!-- รูปภาพโปรไฟล์ -->
+            <div class="flex-1 flex justify-center md:justify-end">
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <!-- กล่องตกแต่งด้านหลัง -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary to-purple-400 rounded-full transform translate-x-3 translate-y-3 opacity-20"></div>
+                    <!-- เปลี่ยน src เป็นที่อยู่รูปภาพของคุณ -->
+                    <img src="https://lh3.googleusercontent.com/a/ACg8ocJV3by8j37hUnLWFFoVcksk5GMA726cUD4aGy91pnN020CDMk20=s288-c-no" 
+                         alt="รูปโปรไฟล์" 
+                         class="relative z-10 w-full h-full object-cover rounded-full border-4 border-white shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- เกรดเฉลี่ย (GPA) & การศึกษา -->
+    <section id="about" class="py-16 bg-white border-y border-gray-100 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-secondary mb-2">ประวัติการศึกษา</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- ข้อมูลโรงเรียน/มหาลัย -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="bg-indigo-100 p-3 rounded-lg text-primary">
+                            <i class="fa-solid fa-school text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary">ตังกวนวิทยา</h3>
+                            <p class="text-gray-500">[สายการเรียน สายเติมปอดทองคำ / คณะ สูบเนื้อศาสตร์ / สาขา หลุมแรกไปหวันหลุมสองยันขี้แตก]</p>
+                            <p class="text-sm text-gray-400 mt-1">ปีการศึกษา [ปีเริ่มต้น] - [ปีปัจจุบัน]</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">
+                        ตลอดระยะเวลาที่ศึกษา ฉันได้เข้าร่วมกิจกรรมต่างๆ มากมาย ทั้งด้านวิชาการและกิจกรรมเสริมหลักสูตร ทำให้ได้พัฒนาทักษะความเป็นผู้นำและการทำงานเป็นทีม
+                    </p>
+                </div>
+
+                <!-- การ์ดโชว์เกรดเฉลี่ย -->
+                <div class="flex justify-center">
+                    <div class="relative bg-gradient-to-br from-primary to-purple-600 p-8 rounded-3xl shadow-xl text-white w-full max-w-sm text-center transform hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-graduation-cap text-5xl mb-4 opacity-80"></i>
+                        <h3 class="text-2xl font-medium mb-1">ผลการเรียนเฉลี่ยสะสม</h3>
+                        <p class="text-lg opacity-80 mb-4">(GPAX)</p>
+                        <!-- เปลี่ยนตัวเลขเกรดตรงนี้ -->
+                        <div class="text-7xl font-bold tracking-tight mb-2">3.95</div>
+                        <p class="text-indigo-100 mt-4 text-sm bg-white/20 py-2 rounded-lg backdrop-blur-sm">
+                            ผลการเรียนล่าสุด: เทอม [X] ปีการศึกษา [YYYY]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ผลงาน (Portfolio) -->
+    <section id="portfolio" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-secondary mb-2">ผลงานที่โดดเด่น</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded"></div>
+                <p class="text-gray-500 mt-4">รวมภาพและรายละเอียดโครงงาน กิจกรรม ที่ฉันได้ทำ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- ชิ้นงานที่ 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group border border-gray-100">
+                    <div class="relative h-56 overflow-hidden bg-gray-200">
+                        <!-- เปลี่ยนรูปผลงานที่นี่ -->
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ผลงาน 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-primary bg-indigo-50 px-3 py-1 rounded-full uppercase tracking-wider">Project</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2 text-secondary">โครงงานวิทยาศาสตร์ระดับชาติ</h3>
+                        <p class="text-gray-600 text-sm line-clamp-3">เข้าร่วมแข่งขันประกวดโครงงานนวัตกรรม ได้รับรางวัลชนะเลิศระดับภูมิภาค เป็นการนำความรู้มาประยุกต์ใช้เพื่อแก้ปัญหาในชุมชน</p>
+                    </div>
+                </div>
+
+                <!-- ชิ้นงานที่ 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group border border-gray-100">
+                    <div class="relative h-56 overflow-hidden bg-gray-200">
+                        <!-- เปลี่ยนรูปผลงานที่นี่ -->
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ผลงาน 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider">Activity</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2 text-secondary">ประธานสภานักเรียน</h3>
+                        <p class="text-gray-600 text-sm line-clamp-3">เป็นผู้นำในการจัดกิจกรรมต่างๆ ของโรงเรียน เช่น กีฬาสี งานนิทรรศการวิชาการ ฝึกฝนความเป็นผู้นำและการจัดการ</p>
+                    </div>
+                </div>
+
+                <!-- ชิ้นงานที่ 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group border border-gray-100">
+                    <div class="relative h-56 overflow-hidden bg-gray-200">
+                        <!-- เปลี่ยนรูปผลงานที่นี่ -->
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ผลงาน 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1 rounded-full uppercase tracking-wider">Volunteer</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2 text-secondary">ค่ายอาสาพัฒนาชนบท</h3>
+                        <p class="text-gray-600 text-sm line-clamp-3">ร่วมสร้างห้องสมุดและสอนหนังสือเด็กๆ ในถิ่นทุรกันดาร เรียนรู้การให้และช่วยเหลือสังคม</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- เกียรติบัตร (Certificates) -->
+    <section id="certificates" class="py-20 bg-gray-100 px-4 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-secondary mb-2">เกียรติบัตรและรางวัล</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- เกียรติบัตร 1 -->
+                <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 items-center border border-gray-200">
+                    <div class="w-full sm:w-48 h-32 flex-shrink-0 bg-gray-200 rounded-lg overflow-hidden">
+                        <!-- เปลี่ยนรูปเกียรติบัตรที่นี่ -->
+                        <img src="https://images.unsplash.com/photo-1589330694653-efa64773266e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="เกียรติบัตร 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <h4 class="text-lg font-bold text-secondary">รางวัลเรียนดีเด่นอันดับ 1</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">ได้รับเมื่อปี พ.ศ. 2565</p>
+                        <p class="text-gray-600 text-sm">มอบโดยกระทรวงศึกษาธิการ สำหรับนักเรียนที่มีผลการเรียนยอดเยี่ยมตลอดปีการศึกษา</p>
+                    </div>
+                </div>
+
+                <!-- เกียรติบัตร 2 -->
+                <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 items-center border border-gray-200">
+                    <div class="w-full sm:w-48 h-32 flex-shrink-0 bg-gray-200 rounded-lg overflow-hidden">
+                        <!-- เปลี่ยนรูปเกียรติบัตรที่นี่ -->
+                        <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="เกียรติบัตร 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <h4 class="text-lg font-bold text-secondary">ชนะเลิศตอบปัญหาวิชาการ</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">ได้รับเมื่อปี พ.ศ. 2566</p>
+                        <p class="text-gray-600 text-sm">การแข่งขันระดับจังหวัด เป็นตัวแทนโรงเรียนเข้าร่วมแข่งขันตอบปัญหาความรู้ทั่วไป</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายสุด & ข้อมูลการติดต่อ (Footer) -->
+    <footer id="contact" class="bg-secondary text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-12 mb-12 border-b border-gray-700 pb-12">
+                
+                <!-- ข้อความสรุป -->
+                <div class="md:w-1/3 text-center md:text-left">
+                    <h2 class="text-2xl font-bold text-white mb-4">มาพูดคุยกันเถอะ!</h2>
+                    <p class="text-gray-400">
+                        ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์ Portfolio ของผมครับ หากท่านสนใจในความสามารถหรือต้องการสอบถามข้อมูลเพิ่มเติม สามารถติดต่อมาได้เลยครับ
+                    </p>
+                </div>
+
+                <!-- ข้อมูลติดต่อ (เบอร์โทร & อีเมล) -->
+                <div class="md:w-2/3 flex flex-col sm:flex-row justify-center md:justify-end gap-6 sm:gap-12 w-full">
+                    
+                    <!-- โทรศัพท์ -->
+                    <div class="flex items-center gap-4 bg-gray-800/50 p-6 rounded-2xl hover:bg-gray-800 transition-colors w-full sm:w-auto">
+                        <div class="w-12 h-12 bg-primary/20 text-primary flex items-center justify-center rounded-full text-xl flex-shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-sm text-gray-400 mb-1">เบอร์โทรศัพท์</p>
+                            <!-- ใส่เบอร์โทรของคุณที่นี่ -->
+                            <a href="tel:0812345678" class="text-lg font-semibold hover:text-primary transition-colors">081-234-5678</a>
+                        </div>
+                    </div>
+
+                    <!-- อีเมล -->
+                    <div class="flex items-center gap-4 bg-gray-800/50 p-6 rounded-2xl hover:bg-gray-800 transition-colors w-full sm:w-auto">
+                        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 flex items-center justify-center rounded-full text-xl flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-sm text-gray-400 mb-1">อีเมล</p>
+                            <!-- ใส่อีเมลของคุณที่นี่ -->
+                            <a href="mailto:your.email@example.com" class="text-lg font-semibold hover:text-purple-400 transition-colors break-all">your.email@example.com</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center text-gray-500 text-sm">
+                <p>&copy; 2026 MyPortfolio. สร้างสรรค์ด้วยความตั้งใจ.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
